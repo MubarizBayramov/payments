@@ -1,7 +1,7 @@
 package com.payment.payments.service;
 
-import com.payment.payments.dto.PaymentRequest;
-import com.payment.payments.dto.PaymentResponse;
+import com.payment.payments.request.PaymentRequest;
+import com.payment.payments.response.PaymentResponse;
 import com.payment.payments.entity.Client;
 import com.payment.payments.entity.Payment;
 import com.payment.payments.repository.ClientRepository;
