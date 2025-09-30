@@ -1,13 +1,15 @@
 package com.payment.payments.controller;
 
-import com.payment.payments.request.PaymentRequest;
+
+import com.common.dto.PaymentRequest;
+import com.common.dto.PaymentResponse;
 import com.payment.payments.request.RefundRequest;
-import com.payment.payments.response.PaymentResponse;
 import com.payment.payments.service.PaymentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/payments")

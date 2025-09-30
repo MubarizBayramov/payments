@@ -1,7 +1,7 @@
 package com.payment.payments.service;
 
-import com.payment.payments.request.PaymentRequest;
-import com.payment.payments.response.PaymentResponse;
+import com.common.dto.PaymentRequest;
+import com.common.dto.PaymentResponse;
 import com.payment.payments.entity.Client;
 import com.payment.payments.entity.Payment;
 import com.payment.payments.repository.ClientRepository;
@@ -11,9 +11,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
-
 @Service
-public class PaymentWebService implements PaymentService {
+public class PaymentWebService {
 
     private final PaymentRepository paymentRepository;
     private final ClientRepository clientRepository;
@@ -23,8 +22,6 @@ public class PaymentWebService implements PaymentService {
         this.clientRepository = clientRepository;
     }
 
-
-    @Override
     public PaymentResponse makePayment(PaymentRequest request) {
         Client client = clientRepository.findByName(request.getClient())
                 .orElseThrow(() -> new RuntimeException("Client not found"));
@@ -46,8 +43,6 @@ public class PaymentWebService implements PaymentService {
         );
     }
 
-
-
     public PaymentResponse refundPayment(String transactionCode, Double refundAmount) {
         Payment originalPayment = paymentRepository.findByTransactionId(transactionCode)
                 .orElseThrow(() -> new RuntimeException("Payment not found"));
@@ -56,10 +51,7 @@ public class PaymentWebService implements PaymentService {
             throw new RuntimeException("Refund amount is invalid");
         }
 
-
         double refundCommission = refundAmount * 0.01;
-
-
         Payment refund = new Payment();
         refund.setTransactionId(UUID.randomUUID().toString());
         refund.setAmount(-refundAmount);
@@ -76,7 +68,6 @@ public class PaymentWebService implements PaymentService {
                 refund.getAmount()
         );
     }
-
 
     public List<PaymentResponse> getAllPayments() {
         return paymentRepository.findAll().stream()

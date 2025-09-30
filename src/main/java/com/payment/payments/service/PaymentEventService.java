@@ -1,13 +1,13 @@
 package com.payment.payments.service;
 
-import com.payment.payments.request.PaymentRequest;
-import com.payment.payments.response.PaymentResponse;
+import com.common.dto.PaymentRequest;
+import com.common.dto.PaymentResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
+
 
 @Primary
 @Service
@@ -21,6 +21,8 @@ public class PaymentEventService implements PaymentService {
     public PaymentResponse makePayment(PaymentRequest request) {
         return paymentWebService.makePayment(request);
     }
+
+
 
     @Override
     @JmsListener(destination = "refund-queue")
