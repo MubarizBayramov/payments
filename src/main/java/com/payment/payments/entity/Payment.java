@@ -30,7 +30,8 @@ public class Payment {
     private Double commission;
 
     @Column(nullable = false)
-    private String status = "PAID";
+    private String status;
+
 
 
 }
