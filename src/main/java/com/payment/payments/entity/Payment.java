@@ -24,7 +24,7 @@ public class Payment {
     private Client client;
 
     @Column(name = "transaction_id", nullable = false, unique = true)
-    private String transactionId;
+    private String transactionCode;
 
     @Column(nullable = false)
     private Double commission;

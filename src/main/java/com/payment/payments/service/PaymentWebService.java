@@ -27,13 +27,13 @@ public class PaymentWebService implements PaymentService {
         Payment payment = new Payment();
         payment.setAmount(request.getAmount());
         payment.setClient(client);
-        payment.setTransactionId(UUID.randomUUID().toString());
+        payment.setTransactionCode(UUID.randomUUID().toString());
         payment.setCommission(request.getAmount() * 0.01);
         payment.setStatus("PAID");
         paymentRepository.save(payment);
 
         return new PaymentResponse(
-                payment.getTransactionId(),
+                payment.getTransactionCode(),
                 payment.getStatus(),
                 client.getName(),
                 payment.getAmount()
@@ -43,13 +43,13 @@ public class PaymentWebService implements PaymentService {
 
     @Override
     public PaymentResponse refundPayment(String transactionCode, Double refundAmount) {
-        Payment originalPayment = paymentRepository.findByTransactionId(transactionCode)
+        Payment originalPayment = paymentRepository.findByTransactionCode(transactionCode)
                 .orElseThrow(() -> new RuntimeException("Payment not found"));
         if (refundAmount <= 0 || refundAmount > originalPayment.getAmount()) {
             throw new RuntimeException("Refund amount is invalid");
         }
         Payment refund = new Payment();
-        refund.setTransactionId(UUID.randomUUID().toString());
+        refund.setTransactionCode(UUID.randomUUID().toString());
         refund.setAmount(-refundAmount);
         refund.setCommission(-refundAmount * 0.01);
         refund.setStatus("REFUNDED");
@@ -57,7 +57,7 @@ public class PaymentWebService implements PaymentService {
         paymentRepository.save(refund);
 
         return new PaymentResponse(
-                refund.getTransactionId(),
+                refund.getTransactionCode(),
                 refund.getStatus(),
                 refund.getClient().getName(),
                 refund.getAmount()
@@ -70,7 +70,7 @@ public class PaymentWebService implements PaymentService {
     public List<PaymentResponse> getAllPayments() {
         return paymentRepository.findAll().stream()
                 .map(p -> new PaymentResponse(
-                        p.getTransactionId(),
+                        p.getTransactionCode(),
                         p.getStatus(),
                         p.getClient().getName(),
                         p.getAmount()

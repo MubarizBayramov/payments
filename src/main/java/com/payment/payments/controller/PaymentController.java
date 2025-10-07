@@ -1,8 +1,9 @@
 package com.payment.payments.controller;
 
+
 import com.common.dto.PaymentRequest;
 import com.common.dto.PaymentResponse;
-import com.payment.payments.request.RefundRequest;
+import com.common.dto.RefundRequest;
 import com.payment.payments.service.PaymentWebService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
