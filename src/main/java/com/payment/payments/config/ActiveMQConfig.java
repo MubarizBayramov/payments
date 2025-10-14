@@ -43,9 +43,5 @@ public class ActiveMQConfig {
         return converter;
     }
 
-
-
-
-
 }
 

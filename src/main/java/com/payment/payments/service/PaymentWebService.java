@@ -24,6 +24,8 @@ public class PaymentWebService implements PaymentService {
     public PaymentResponse makePayment(PaymentRequest request) {
         Client client = clientRepository.findByName(request.getClient())
                 .orElseThrow(() -> new RuntimeException("Client not found"));
+
+
         Payment payment = new Payment();
         payment.setAmount(request.getAmount());
         payment.setClient(client);
